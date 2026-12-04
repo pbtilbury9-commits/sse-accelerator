@@ -30,13 +30,13 @@ def _mock(prompt: str) -> str:
         }])
     if "Hypothesis Agent" in prompt or "generate" in prompt.lower():
         return json.dumps([
-            {"composition": "Li6PS5Cl with partial O substitution", "rationale": "Improve moisture stability", "expected_benefit": "Better air stability", "risk": "Possible conductivity drop"},
-            {"composition": "Li5.5PS4.5ClBr0.5", "rationale": "Mixed halide known to boost conductivity", "expected_benefit": "Higher RT conductivity", "risk": "Synthesis sensitivity"}
+            {"composition": "Li6PS5Cl with partial O substitution", "rationale": "Improve moisture stability", "expected_benefit": "Better air stability", "risk": "Possible conductivity drop", "supporting_dois": ["10.1021/acsami.8b07476"]},
+            {"composition": "Li5.5PS4.5ClBr0.5", "rationale": "Mixed halide known to boost conductivity", "expected_benefit": "Higher RT conductivity", "risk": "Synthesis sensitivity", "supporting_dois": ["10.1021/acs.chemmater.0c04650"]}
         ])
     if "Critic" in prompt or "rank" in prompt.lower():
         return json.dumps([
-            {"composition": "Li5.5PS4.5ClBr0.5", "score": 5, "confidence": "high", "critique": "Well supported by mixed-halide literature"},
-            {"composition": "Li6PS5Cl with partial O substitution", "score": 3, "confidence": "medium", "critique": "Plausible but needs stronger evidence on conductivity retention"}
+            {"composition": "Li5.5PS4.5ClBr0.5", "score": 5, "confidence": "high", "critique": "Well supported by mixed-halide literature", "supporting_dois": ["10.1021/acs.chemmater.0c04650"]},
+            {"composition": "Li6PS5Cl with partial O substitution", "score": 3, "confidence": "medium", "critique": "Plausible but needs stronger evidence on conductivity retention", "supporting_dois": ["10.1021/acsami.8b07476"]}
         ])
     return json.dumps({"status": "mock", "note": "Default mock response"})
 
