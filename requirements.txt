@@ -1,0 +1,12 @@
+# Core
+requests>=2.31.0
+pydantic>=2.0.0
+
+# UI (optional but included)
+gradio>=4.0.0
+
+# Optional for full version
+# openai
+# langchain
+# langgraph
+# pymupdf
