@@ -5,6 +5,12 @@ Open agentic research accelerator for solid-state battery electrolytes (sulfide 
 ## MVP Goal
 Literature-grounded multi-agent system that generates hypotheses, ranks them, and proposes synthesis / experiment plans for solid-state electrolytes.
 
+## Progress
+- [x] Step 1: Real literature ingestion (Semantic Scholar + fallback)
+- [ ] Step 2: True multi-agent LLM loop with structured output
+- [ ] Step 3: Strong grounding & citations
+- [ ] Later: domain data, evaluation harness, better UI
+
 ## Quick Start
 ```bash
 pip install -r requirements.txt
@@ -13,13 +19,14 @@ python app.py                   # launch Gradio UI
 ```
 
 ## Structure
+- `literature.py` — Semantic Scholar search + fallback seed
+- `orchestrator.py` — Sequential agent loop
+- `llm.py` — Mock / OpenRouter / Ollama backends
 - `agent_prompts.md` — System prompts for the four agents
 - `extraction_schema.json` — Target schema for literature extraction
-- `orchestrator.py` — Sequential agent loop (currently uses mock LLM with real Li6PS5Cl example)
 - `app.py` — Minimal Gradio interface
-- `seed_papers.md` — Starting list of key papers (includes 24 mS/cm mixed-halide result)
+- `seed_papers.md` — Starting list of key papers
 - `EVALUATION.md` — Checklist for judging output quality
-- `llm.py` — Mock / OpenRouter / Ollama backends
 
 ## LLM Backend (open-source friendly)
 
@@ -37,8 +44,6 @@ export OPENROUTER_API_KEY=your_key
 export OPENROUTER_MODEL=meta-llama/llama-3.1-8b-instruct
 python orchestrator.py
 ```
-
-See `llm.py` for the implementation.
 
 ## Sub-domain Focus
 Solid-state battery electrolytes, starting with sulfide argyrodites (Li6PS5Cl, mixed Cl/Br, LGPS-type).
