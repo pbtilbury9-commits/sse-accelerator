@@ -19,11 +19,26 @@ def call_llm(prompt: str, context: str = "") -> str:
     return _mock(full)
 
 def _mock(prompt: str) -> str:
-    return json.dumps({
-        "status": "mock",
-        "note": "Set LLM_BACKEND=openrouter or ollama to use a real model",
-        "prompt_preview": prompt[:100]
-    })
+    # Return plausible structured JSON depending on which agent is calling
+    if "Literature Agent" in prompt or "extract" in prompt.lower():
+        return json.dumps([{
+            "material": {"formula": "Li6PS5Cl", "class": "sulfide", "crystal_structure": "argyrodite"},
+            "properties": {"ionic_conductivity_S_cm": 0.00496, "conductivity_temperature_C": 26.2, "air_stability": "sensitive"},
+            "synthesis": {"method": "direct annealing", "precursors": ["Li2S", "P2S5", "LiCl"], "conditions": {"temperature_C": 550, "time_h": 10}},
+            "source": {"title": "Yu et al. Li6PS5Cl", "doi": "10.1021/acsami.8b07476", "year": 2018},
+            "extraction_confidence": "high"
+        }])
+    if "Hypothesis Agent" in prompt or "generate" in prompt.lower():
+        return json.dumps([
+            {"composition": "Li6PS5Cl with partial O substitution", "rationale": "Improve moisture stability", "expected_benefit": "Better air stability", "risk": "Possible conductivity drop"},
+            {"composition": "Li5.5PS4.5ClBr0.5", "rationale": "Mixed halide known to boost conductivity", "expected_benefit": "Higher RT conductivity", "risk": "Synthesis sensitivity"}
+        ])
+    if "Critic" in prompt or "rank" in prompt.lower():
+        return json.dumps([
+            {"composition": "Li5.5PS4.5ClBr0.5", "score": 5, "confidence": "high", "critique": "Well supported by mixed-halide literature"},
+            {"composition": "Li6PS5Cl with partial O substitution", "score": 3, "confidence": "medium", "critique": "Plausible but needs stronger evidence on conductivity retention"}
+        ])
+    return json.dumps({"status": "mock", "note": "Default mock response"})
 
 def _openrouter(prompt: str) -> str:
     api_key = os.getenv("OPENROUTER_API_KEY")
