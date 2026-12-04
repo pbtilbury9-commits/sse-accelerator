@@ -1,50 +1,37 @@
+---
+title: SSE Accelerator
+emoji: 🔋
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+---
+
 # SSE Accelerator
 
 Open agentic research accelerator for solid-state battery electrolytes (sulfide / halide focus).
 
-## MVP Goal
-Literature-grounded multi-agent system that generates hypotheses, ranks them, and proposes synthesis / experiment plans for solid-state electrolytes.
+**Live demo:** This Space runs the Gradio interface. Enter a research question and get literature-grounded hypotheses + synthesis plans.
 
-## Progress
-- [x] Step 1: Real literature ingestion (Semantic Scholar + fallback)
-- [x] Step 2: True multi-agent LLM loop with structured JSON parsing + critic ranking
-- [x] Step 3: Strong grounding & citations (prompts require DOIs; critic penalizes missing citations)
-- [ ] Step 4: Domain data connections
-- [ ] Later: evaluation harness, better UI, feedback loop
+## What it does
+Literature extraction → Hypothesis generation → Critic ranking → Synthesis plans.
 
-## Quick Start
+Outputs are research suggestions grounded in published literature — not validated experimental recipes.
+
+## Local use
 ```bash
+git clone https://github.com/pbtilbury9-commits/sse-accelerator.git
+cd sse-accelerator
 pip install -r requirements.txt
-python orchestrator.py          # run once and print JSON
-python app.py                   # launch Gradio UI
+python app.py
 ```
 
-## Structure
-- `literature.py` — Semantic Scholar search + fallback seed
-- `orchestrator.py` — Sequential agent loop with JSON extraction + citation checks
-- `llm.py` — Mock / OpenRouter / Ollama backends
-- `agent_prompts.md` — System prompts (now enforce citations)
-- `extraction_schema.json` — Target schema for literature extraction
-- `app.py` — Minimal Gradio interface
-- `seed_papers.md` — Starting list of key papers
-- `EVALUATION.md` — Checklist for judging output quality
+## LLM Backend
+Default is mock (realistic Li6PS5Cl data). For a live model set environment variables:
+- `LLM_BACKEND=openrouter` + `OPENROUTER_API_KEY`
+- or `LLM_BACKEND=ollama`
 
-## LLM Backend (open-source friendly)
-
-Default is mock. Switch with environment variables:
-
-```bash
-# Local open model via Ollama
-export LLM_BACKEND=ollama
-export OLLAMA_MODEL=llama3.1
-python orchestrator.py
-
-# OpenRouter (defaults to an open Llama model)
-export LLM_BACKEND=openrouter
-export OPENROUTER_API_KEY=your_key
-export OPENROUTER_MODEL=meta-llama/llama-3.1-8b-instruct
-python orchestrator.py
-```
-
-## Sub-domain Focus
-Solid-state battery electrolytes, starting with sulfide argyrodites (Li6PS5Cl, mixed Cl/Br, LGPS-type).
+## Repo
+https://github.com/pbtilbury9-commits/sse-accelerator
