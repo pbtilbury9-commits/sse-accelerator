@@ -7,7 +7,7 @@ Literature-grounded multi-agent system that generates hypotheses, ranks them, an
 
 ## Progress
 - [x] Step 1: Real literature ingestion (Semantic Scholar + fallback)
-- [ ] Step 2: True multi-agent LLM loop with structured output
+- [x] Step 2: True multi-agent LLM loop with structured JSON parsing + critic ranking
 - [ ] Step 3: Strong grounding & citations
 - [ ] Later: domain data, evaluation harness, better UI
 
@@ -20,8 +20,8 @@ python app.py                   # launch Gradio UI
 
 ## Structure
 - `literature.py` — Semantic Scholar search + fallback seed
-- `orchestrator.py` — Sequential agent loop
-- `llm.py` — Mock / OpenRouter / Ollama backends
+- `orchestrator.py` — Sequential agent loop with JSON extraction
+- `llm.py` — Mock / OpenRouter / Ollama backends (mock now returns agent-specific JSON)
 - `agent_prompts.md` — System prompts for the four agents
 - `extraction_schema.json` — Target schema for literature extraction
 - `app.py` — Minimal Gradio interface
