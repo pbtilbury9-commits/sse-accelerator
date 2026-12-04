@@ -1,0 +1,37 @@
+{
+  "material": {
+    "formula": "string",
+    "class": "sulfide | halide | oxide | polymer | other",
+    "crystal_structure": "string or null"
+  },
+  "properties": {
+    "ionic_conductivity_S_cm": "number or null",
+    "conductivity_temperature_C": "number or null",
+    "activation_energy_eV": "number or null",
+    "electrochemical_window_V": "string or null",
+    "air_stability": "stable | sensitive | unknown"
+  },
+  "synthesis": {
+    "method": "string",
+    "precursors": ["string"],
+    "conditions": {
+      "temperature_C": "number or null",
+      "time_h": "number or null",
+      "atmosphere": "string or null",
+      "milling": "string or null"
+    },
+    "notes": "string"
+  },
+  "performance_context": {
+    "application": "solid-state battery electrolyte",
+    "reported_limitations": ["string"],
+    "interfacial_notes": "string or null"
+  },
+  "source": {
+    "title": "string",
+    "doi": "string or null",
+    "year": "number or null",
+    "type": "experimental | computational | review"
+  },
+  "extraction_confidence": "high | medium | low"
+}
