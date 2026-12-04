@@ -80,17 +80,23 @@ class HypothesisAgent:
 
 class CriticAgent:
     def run(self, hypotheses: list[dict], literature: list[dict]) -> list[dict]:
-        prompt = load_prompt("3. Critic / Ranker Agent") + "\n\nReturn ONLY a JSON list of the hypotheses with added score (1-5), confidence, and critique. Rank highest first. No extra text."
+        prompt = load_prompt("3. Critic / Ranker Agent") + "\n\nReturn ONLY a JSON list of the hypotheses with added score (1-5), confidence, critique, and supporting_dois. Rank highest first. No extra text."
         context = "Literature:\n" + json.dumps(literature, indent=2) + "\n\nHypotheses:\n" + json.dumps(hypotheses, indent=2)
         raw = call_llm(prompt, context)
         parsed = extract_json(raw)
         if isinstance(parsed, list) and parsed:
+            # Simple post-check: penalize missing citations
+            for h in parsed:
+                if not h.get("supporting_dois") and not any("doi" in str(v).lower() for v in h.values()):
+                    h["score"] = min(h.get("score", 3), 2)
+                    h["critique"] = (h.get("critique", "") + " [Penalized: weak or missing citations]").strip()
             return sorted(parsed, key=lambda x: x.get("score", 0), reverse=True)
-        # Fallback scoring
+        # Fallback scoring with citation awareness
         for h in hypotheses:
-            h["score"] = 4 if "Br" in h.get("composition", "") else 3
-            h["confidence"] = "medium"
-            h["critique"] = "Fallback critique \u2014 grounded in known argyrodite chemistry."
+            has_cite = "doi" in json.dumps(h).lower() or h.get("supporting_dois")
+            h["score"] = 4 if has_cite else 2
+            h["confidence"] = "medium" if has_cite else "low"
+            h["critique"] = "Fallback critique \u2014 grounded in known argyrodite chemistry." + ("" if has_cite else " [Weak citations]")
         return sorted(hypotheses, key=lambda x: x.get("score", 0), reverse=True)
 
 class SynthesisPlannerAgent:
